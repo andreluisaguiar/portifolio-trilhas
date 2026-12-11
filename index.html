@@ -1,39 +1,497 @@
 <!DOCTYPE html>
-<html lang="pt-br">
+<html lang="pt-br" class="no-js">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>André Luis Aguiar | Portfólio</title>
+  <title>André Luis Aguiar | Desenvolvedor Front-end</title>
+  <meta name="description" content="Portfólio de André Luis Aguiar, desenvolvedor front-end e estudante de Engenharia da Computação na UFMA. Projetos do Programa Trilhas, da faculdade e pessoais." />
+  <meta name="theme-color" content="#050507" />
+  <meta property="og:title" content="André Luis Aguiar | Desenvolvedor Front-end" />
+  <meta property="og:description" content="Projetos do Programa Trilhas, da faculdade e pessoais." />
+  <meta property="og:image" content="images/perfil-640.jpg" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%23f5f0a8'/><text x='16' y='22' font-family='monospace' font-size='16' font-weight='700' text-anchor='middle' fill='%23050507'>A</text></svg>" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Poppins:wght@400;500;600;800;900&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="css/style.css" />
 </head>
-<body data-page="home">
-  <div class="wrapper">
-    <header class="profile">
-      <img class="profile-photo" src="images/perfil.jpeg" alt="Foto de André Luis Aguiar" />
-      <h1 class="profile-name">André Luis Aguiar</h1>
-      <p class="profile-role">Desenvolvedor Front-end no Programa Trilhas</p>
+<body>
+  <!-- Fundo animado -->
+  <canvas id="stars" aria-hidden="true"></canvas>
+  <div class="streaks" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span></div>
+  <div class="scroll-progress" aria-hidden="true"></div>
 
-      <nav class="nav">
-        <a href="sobre.html" class="btn" data-page="sobre">Sobre mim</a>
-        <a href="projetos.html" class="btn" data-page="projetos">Veja meus projetos</a>
-        <a
-          href="https://drive.google.com/drive/folders/13tShftOx2EEwd-vv2JxXxvRaNdinOLQY?usp=sharing"
-          class="btn"
-          target="_blank"
-          rel="noopener noreferrer"
-        >Veja meus certificados</a>
-      </nav>
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
 
-      <div class="socials">
-        <a href="https://github.com/andreluisaguiar" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
-          <svg viewBox="0 0 24 24"><path d="M12 .5C5.73.5.5 5.73.5 12c0 5.08 3.29 9.39 7.86 10.91.58.1.79-.25.79-.56 0-.27-.01-1.17-.02-2.12-3.2.7-3.88-1.36-3.88-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.71.08-.71 1.16.08 1.78 1.2 1.78 1.2 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.09-.12-.29-.52-1.47.11-3.06 0 0 .97-.31 3.18 1.18a11 11 0 0 1 5.8 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.77.12 3.06.74.8 1.19 1.83 1.19 3.09 0 4.42-2.7 5.4-5.26 5.68.41.36.78 1.07.78 2.16 0 1.56-.01 2.82-.01 3.2 0 .31.21.67.8.56A10.52 10.52 0 0 0 23.5 12C23.5 5.73 18.27.5 12 .5Z"/></svg>
-        </a>
-        <a href="https://linkedin.com/in/andre-luis-aguiar" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
-          <svg viewBox="0 0 24 24"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.07 2.07 0 1 1 0-4.13 2.07 2.07 0 0 1 0 4.13ZM7.12 20.45H3.56V9h3.56v11.45Z"/></svg>
-        </a>
+  <!-- Navegação -->
+  <header class="topbar">
+    <nav class="topbar-inner" aria-label="Navegação principal">
+      <a href="#inicio" class="logo" aria-label="Início">
+        <span class="logo-badge">A</span>
+        <span class="logo-text">&lt;andre<b>/</b>&gt;</span>
+      </a>
+
+      <button class="menu-toggle" aria-expanded="false" aria-controls="menu" aria-label="Abrir menu">
+        <span></span><span></span><span></span>
+      </button>
+
+      <ul class="menu" id="menu">
+        <li><a href="#sobre" data-section="sobre">Sobre</a></li>
+        <li><a href="#trajetoria" data-section="trajetoria">Trajetória</a></li>
+        <li><a href="#projetos" data-section="projetos">Projetos</a></li>
+        <li><a href="https://github.com/andreluisaguiar" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+        <li><a href="#contato" data-section="contato">Contato</a></li>
+        <li>
+          <a class="btn btn-light btn-sm"
+             href="https://drive.google.com/drive/folders/13tShftOx2EEwd-vv2JxXxvRaNdinOLQY?usp=sharing"
+             target="_blank" rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="9" r="6"/><path d="M8.5 14 7 22l5-3 5 3-1.5-8"/></svg>
+            Certificados
+          </a>
+        </li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="conteudo">
+    <!-- ============ HERO ============ -->
+    <section class="hero" id="inicio">
+      <div class="hero-left">
+        <div class="hero-rail" aria-hidden="true"><span></span></div>
+
+        <div class="hero-copy">
+          <span class="chip mono">&lt; Desenvolvedor Front-end /&gt;</span>
+          <h1 class="hero-title">
+            Olá, eu sou<br />
+            <span class="glow">André Luis</span> <span class="glow">Aguiar</span>
+          </h1>
+          <p class="hero-sub">
+            <strong>Front-end &amp; Engenharia da Computação</strong>
+            <span class="fade-text">construindo interfaces acessíveis, bem pensadas e que resolvem problemas reais.</span>
+          </p>
+          <div class="hero-actions">
+            <a href="#projetos" class="btn btn-light mono">Ver projetos</a>
+            <a href="#contato" class="btn btn-ghost mono">Fale comigo</a>
+          </div>
+        </div>
+
+        <div class="hero-visual" aria-hidden="true">
+          <canvas id="orbit"></canvas>
+          <div class="avatar">
+            <img src="images/perfil-640.jpg" alt="" width="640" height="640" />
+          </div>
+        </div>
       </div>
-    </header>
-  </div>
+
+      <div class="hero-right">
+        <div class="terminal terminal-hero" aria-label="Terminal de apresentação">
+          <div class="terminal-bar">
+            <i></i><i></i><i></i>
+            <span>andre@portfolio: ~</span>
+          </div>
+          <pre class="terminal-body" id="hero-terminal" aria-live="polite"></pre>
+        </div>
+      </div>
+
+      <a href="#sobre" class="scroll-hint" aria-label="Rolar para a seção Sobre"><span></span></a>
+    </section>
+
+    <!-- ============ SOBRE ============ -->
+    <section class="section" id="sobre">
+      <p class="eyebrow mono reveal">&gt; desenvolvedor.perfil()</p>
+      <h2 class="section-title reveal"><span class="br">&lt;</span>Sobre<span class="slash">/</span><span class="br">&gt;</span></h2>
+
+      <div class="about-grid">
+        <div class="about-text mono reveal">
+          <p>
+            Sou estudante de <mark>Engenharia da Computação</mark> na Universidade Federal do Maranhão (UFMA)
+            e desenvolvedor front-end. Gosto de transformar ideias em interfaces funcionais e acessíveis,
+            e de entender o que acontece por baixo delas: do circuito digital ao compilador.
+          </p>
+          <p>
+            No <mark>Programa Trilhas</mark> aprofundei HTML, CSS, JavaScript e o trabalho em equipe com Git e GitHub,
+            reproduzindo layouts do Figma e validando formulários do jeito que o mercado pede.
+            Na faculdade, exploro processamento de linguagem natural, sistemas distribuídos e realidade aumentada.
+          </p>
+          <p>
+            Busco minha primeira oportunidade na área para crescer em projetos que unam boa engenharia de
+            software a experiências digitais bem pensadas para quem as usa.
+          </p>
+        </div>
+
+        <ul class="stats reveal">
+          <li><b data-count="10">10</b><span>projetos publicados</span></li>
+          <li><b data-count="15">15</b><span>exercícios de lógica em JS</span></li>
+          <li><b data-count="30">30</b><em>+</em><span>repositórios no GitHub</span></li>
+        </ul>
+      </div>
+
+      <div class="focus-grid">
+        <article class="focus-card reveal">
+          <div class="focus-icon"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 8h18M8 21h8M12 18v3"/></svg></div>
+          <h3 class="mono">&gt; Interfaces Web</h3>
+          <p>HTML semântico, CSS responsivo e layouts fiéis ao Figma.</p>
+        </article>
+        <article class="focus-card reveal">
+          <div class="focus-icon"><svg viewBox="0 0 24 24"><path d="m8 7-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/></svg></div>
+          <h3 class="mono">&gt; JavaScript</h3>
+          <p>Lógica, manipulação do DOM e validação de dados no navegador.</p>
+        </article>
+        <article class="focus-card reveal">
+          <div class="focus-icon"><svg viewBox="0 0 24 24"><path d="M4 19V5M4 19h16M8 15l3-4 3 2 5-6"/></svg></div>
+          <h3 class="mono">&gt; Python &amp; Dados</h3>
+          <p>NLP, coleta de dados, Flask e painéis com Streamlit.</p>
+        </article>
+        <article class="focus-card reveal">
+          <div class="focus-icon"><svg viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="1"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></svg></div>
+          <h3 class="mono">&gt; Sistemas</h3>
+          <p>Circuitos digitais, compiladores e arquiteturas distribuídas.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- ============ TRAJETÓRIA ============ -->
+    <section class="section" id="trajetoria">
+      <p class="eyebrow mono reveal">&gt; carreira.linhaDoTempo()</p>
+      <h2 class="section-title center reveal"><span class="br">&lt;</span>Trajetória<span class="slash">/</span><span class="br">&gt;</span></h2>
+
+      <ol class="timeline">
+        <li class="tl-item reveal">
+          <div class="tl-card">
+            <h3 class="mono">$ Desenvolvedor Front-end</h3>
+            <p class="tl-org mono">@ Programa Trilhas</p>
+            <ul>
+              <li>Desafio 1: 15 exercícios de lógica de programação em JavaScript.</li>
+              <li>Desafio 2: formulário de inscrição com validação, feito em dupla a partir do Figma.</li>
+              <li>Desafio final: este portfólio, publicado e pronto para processos seletivos.</li>
+            </ul>
+          </div>
+          <span class="tl-dot" aria-hidden="true"></span>
+          <p class="tl-date mono">&gt; 2025 - 2026</p>
+        </li>
+
+        <li class="tl-item reveal">
+          <div class="tl-card">
+            <h3 class="mono">$ Engenharia da Computação</h3>
+            <p class="tl-org mono">@ Universidade Federal do Maranhão</p>
+            <ul>
+              <li>TCC em Processamento de Linguagem Natural para prever a engenharia a partir de títulos de TCC.</li>
+              <li>Projetos de compiladores, circuitos digitais, realidade aumentada e sistemas distribuídos.</li>
+            </ul>
+          </div>
+          <span class="tl-dot" aria-hidden="true"></span>
+          <p class="tl-date mono">&gt; Graduação · em andamento</p>
+        </li>
+      </ol>
+    </section>
+
+    <!-- ============ HABILIDADES ============ -->
+    <section class="section" id="habilidades">
+      <p class="eyebrow mono reveal">&gt; sistema.carregarTecnologias()</p>
+      <h2 class="section-title mono-title reveal"><span class="br">&lt;</span>Habilidades<span class="slash">/</span><span class="br">&gt;</span></h2>
+
+      <div class="skills reveal">
+        <div class="skill"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/html5/html5-original.svg" alt="" /><span>HTML 5</span></div>
+        <div class="skill"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/css3/css3-original.svg" alt="" /><span>CSS 3</span></div>
+        <div class="skill"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/javascript/javascript-original.svg" alt="" /><span>JavaScript</span></div>
+        <div class="skill"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/git/git-original.svg" alt="" /><span>Git</span></div>
+        <div class="skill"><img class="invert" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/github/github-original.svg" alt="" /><span>GitHub</span></div>
+        <div class="skill"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/figma/figma-original.svg" alt="" /><span>Figma</span></div>
+        <div class="skill"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/vscode/vscode-original.svg" alt="" /><span>VS Code</span></div>
+        <div class="skill"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/python/python-original.svg" alt="" /><span>Python</span></div>
+        <div class="skill"><img class="invert" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/flask/flask-original.svg" alt="" /><span>Flask</span></div>
+        <div class="skill"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/streamlit/streamlit-original.svg" alt="" /><span>Streamlit</span></div>
+        <div class="skill"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/jupyter/jupyter-original.svg" alt="" /><span>Jupyter</span></div>
+        <div class="skill"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/csharp/csharp-original.svg" alt="" /><span>C#</span></div>
+        <div class="skill"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/android/android-original.svg" alt="" /><span>Android</span></div>
+        <div class="skill"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/linux/linux-original.svg" alt="" /><span>Linux</span></div>
+      </div>
+    </section>
+
+    <!-- ============ PROJETOS ============ -->
+    <section class="section" id="projetos">
+      <p class="eyebrow mono reveal">&gt; portfolio.projetos()</p>
+      <h2 class="section-title reveal"><span class="br">&lt;</span>Projetos<span class="slash">/</span><span class="br">&gt;</span></h2>
+      <p class="section-lead mono reveal">
+        Projetos do Programa Trilhas, da faculdade e pessoais. Cada um traz uma descrição curta
+        e o link para o código. Eles mostram como resolvo problemas, trabalho com tecnologias
+        diferentes e colaboro em equipe.
+      </p>
+
+      <ol class="proj-timeline">
+
+        <li class="proj-item reveal" id="projeto-placar">
+          <span class="proj-dot" aria-hidden="true"></span>
+          <p class="proj-date mono">&gt; Ago - Dez 2026 <span>Circuitos Digitais · UFMA</span></p>
+          <div class="proj-row">
+            <article class="project-card tilt">
+              <div class="thumb">
+                <img class="pos-center" src="images/placar-digital/montagem_final.jpg" alt="Montagem do placar digital em duas protoboards" loading="lazy" /><div class="thumb-links"><a href="https://github.com/andreluisaguiar/PlacarDigital" target="_blank" rel="noopener noreferrer" aria-label="Código de Placar Eletrônico Digital no GitHub"><svg viewBox="0 0 24 24"><use href="#i-github"/></svg></a></div>
+              </div>
+              <div class="card-body">
+                <span class="badge mono">Circuitos Digitais · UFMA</span>
+                <h3 class="mono">&gt; Placar Eletrônico Digital</h3>
+                <p>Placar de pontos para dois jogadores feito só com lógica digital, sem microcontrolador e sem nenhuma linha de código no circuito.</p>
+                <ul class="bullets"><li>Contador de década 74HC93 com displays de 7 segmentos</li><li>Circuito de debounce para as entradas dos botões</li><li>Simulação no Tinkercad e montagem física em protoboard</li><li>Projeto em equipe de 4 pessoas, com cronograma e controle de custos</li></ul>
+                <div class="tags mono"><span>$ Lógica digital</span><span>$ 74HC93</span><span>$ Tinkercad</span><span>$ Protoboard</span></div>
+              </div>
+            </article>
+          </div>
+        </li>
+
+        <li class="proj-item reveal is-star" id="projeto-formulario">
+          <span class="proj-dot" aria-hidden="true"></span>
+          <p class="proj-date mono">&gt; Nov - Dez 2026 <span>Desafio 2 · Programa Trilhas</span></p>
+          <div class="proj-row">
+            <article class="project-card tilt">
+              <div class="thumb thumb-swap">
+                <img src="images/form-trilhas/1.png" alt="Formulário de inscrição do Programa Trilhas" loading="lazy" /><img src="images/form-trilhas/2.png" alt="Formulário mostrando mensagens de erro de validação" loading="lazy" /><span class="thumb-hint mono">passe o mouse: validação</span><div class="thumb-links"><a href="https://github.com/andreluisaguiar/FormularioTrilhas" target="_blank" rel="noopener noreferrer" aria-label="Código de Formulário de Inscrição no GitHub"><svg viewBox="0 0 24 24"><use href="#i-github"/></svg></a></div>
+              </div>
+              <div class="card-body">
+                <span class="badge mono">★ Desafio 2 · Programa Trilhas</span>
+                <h3 class="mono">&gt; Formulário de Inscrição</h3>
+                <p>Página de cadastro do Programa Trilhas, feita a partir do design no Figma, que valida os dados antes do envio.</p>
+                <ul class="bullets"><li>Validação em JavaScript puro de data de nascimento, CPF, e-mail e telefone</li><li>Mensagem de erro logo abaixo de cada campo, dizendo o que corrigir</li><li>Layout fiel ao Figma com HTML semântico e CSS</li><li>Feito em dupla com Maria Clara, com fluxo de branches e pull requests no GitHub</li></ul>
+                <div class="tags mono"><span>$ HTML5</span><span>$ CSS3</span><span>$ JavaScript</span><span>$ Git</span><span>$ Figma</span></div>
+              </div>
+            </article>
+          </div>
+        </li>
+
+        <li class="proj-item reveal" id="projeto-jack">
+          <span class="proj-dot" aria-hidden="true"></span>
+          <p class="proj-date mono">&gt; Mar - Nov 2026 <span>Compiladores · UFMA</span></p>
+          <div class="proj-row">
+            <article class="project-card tilt">
+              <div class="thumb thumb-code mono">
+                <pre aria-hidden="true"><span class="c">// Main.jack → Main.vm</span>
+<span class="k">function</span> Main.main <span class="n">0</span>
+<span class="k">push</span> constant <span class="n">7</span>
+<span class="k">push</span> constant <span class="n">8</span>
+<span class="f">add</span>
+<span class="k">call</span> Output.printInt <span class="n">1</span>
+<span class="k">pop</span> temp <span class="n">0</span>
+<span class="k">return</span></pre><div class="thumb-links"><a href="https://github.com/andreluisaguiar/projeto-jackCompiler" target="_blank" rel="noopener noreferrer" aria-label="Código de Jack Compiler no GitHub"><svg viewBox="0 0 24 24"><use href="#i-github"/></svg></a></div>
+              </div>
+              <div class="card-body">
+                <span class="badge mono">Compiladores · UFMA</span>
+                <h3 class="mono">&gt; Jack Compiler</h3>
+                <p>Compilador da linguagem Jack, do projeto nand2tetris, que gera código intermediário compatível com o VM Emulator oficial.</p>
+                <ul class="bullets"><li>Analisador léxico (scanner) e sintático (parser)</li><li>Saída em XML para validar as etapas de análise</li><li>Geração de código VM a partir de arquivos ou diretórios .jack</li><li>Testes automatizados com unittest, sem dependências externas</li></ul>
+                <div class="tags mono"><span>$ Python</span><span>$ Compiladores</span><span>$ unittest</span></div>
+              </div>
+            </article>
+          </div>
+        </li>
+
+        <li class="proj-item reveal" id="projeto-tcc">
+          <span class="proj-dot" aria-hidden="true"></span>
+          <p class="proj-date mono">&gt; Mai - Set 2026 <span>TCC · UFMA</span></p>
+          <div class="proj-row">
+            <article class="project-card tilt">
+              <div class="thumb thumb-swap">
+                <img src="images/nlp-tcc/1.png" alt="Tela de coleta de dados do SIGAA" loading="lazy" /><img src="images/nlp-tcc/2.png" alt="Tela de treinamento e teste de algoritmos" loading="lazy" /><span class="thumb-hint mono">passe o mouse: treinamento</span><div class="thumb-links"><a href="https://github.com/andreluisaguiar/projeto--tcc" target="_blank" rel="noopener noreferrer" aria-label="Código de NLP para Previsão de Engenharia no GitHub"><svg viewBox="0 0 24 24"><use href="#i-github"/></svg></a></div>
+              </div>
+              <div class="card-body">
+                <span class="badge mono">TCC · UFMA</span>
+                <h3 class="mono">&gt; NLP para Previsão de Engenharia</h3>
+                <p>Aplicação de Processamento de Linguagem Natural que prevê a escolha de engenharia a partir dos títulos de TCC do BICT.</p>
+                <ul class="bullets"><li>Coleta automatizada das monografias do SIGAA com Selenium</li><li>Remoção de duplicatas e detecção de outliers com spaCy</li><li>Comparação de 6 algoritmos de ML (RF, NB, SVM, KNN, DT e XGBoost)</li><li>Pipeline com SMOTE e interface multipágina em Streamlit</li></ul>
+                <div class="tags mono"><span>$ Python</span><span>$ NLP</span><span>$ scikit-learn</span><span>$ Streamlit</span></div>
+              </div>
+            </article>
+          </div>
+        </li>
+
+        <li class="proj-item reveal" id="projeto-geoar">
+          <span class="proj-dot" aria-hidden="true"></span>
+          <p class="proj-date mono">&gt; Jan 2026 <span>Realidade Aumentada</span></p>
+          <div class="proj-row">
+            <article class="project-card tilt">
+              <div class="thumb thumb-ar">
+                <div class="cube" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="thumb-links"><a href="https://github.com/andreluisaguiar/GeoAR-2.0" target="_blank" rel="noopener noreferrer" aria-label="Código de GeoAR no GitHub"><svg viewBox="0 0 24 24"><use href="#i-github"/></svg></a></div>
+              </div>
+              <div class="card-body">
+                <span class="badge mono">Realidade Aumentada</span>
+                <h3 class="mono">&gt; GeoAR</h3>
+                <p>Jogo educativo para Android que usa realidade aumentada para ensinar geometria de forma interativa.</p>
+                <ul class="bullets"><li>Formas geométricas 3D posicionadas no espaço real com ARCore</li><li>Módulos básicos, intermediários e avançados</li><li>Sistema de progresso e conquistas</li><li>Interface construída com Jetpack Compose</li></ul>
+                <div class="tags mono"><span>$ Android</span><span>$ ARCore</span><span>$ OpenGL ES</span><span>$ Jetpack Compose</span></div>
+              </div>
+            </article>
+          </div>
+        </li>
+
+        <li class="proj-item reveal" id="projeto-chatbot">
+          <span class="proj-dot" aria-hidden="true"></span>
+          <p class="proj-date mono">&gt; Out 2025 - Jan 2026 <span>Sistemas Distribuídos · UFMA</span></p>
+          <div class="proj-row">
+            <article class="project-card tilt">
+              <div class="thumb">
+                <img src="images/chatbot/1.png" alt="Tela de login do Chatbot Distribuído" loading="lazy" /><div class="thumb-links"><a href="https://github.com/andreluisaguiar/chatbot-distribuido" target="_blank" rel="noopener noreferrer" aria-label="Código de Chatbot Distribuído no GitHub"><svg viewBox="0 0 24 24"><use href="#i-github"/></svg></a></div>
+              </div>
+              <div class="card-body">
+                <span class="badge mono">Sistemas Distribuídos · UFMA</span>
+                <h3 class="mono">&gt; Chatbot Distribuído</h3>
+                <p>Chatbot com arquitetura de microsserviços, pensado para atender vários usuários ao mesmo tempo com escalabilidade e tolerância a falhas.</p>
+                <ul class="bullets"><li>API Gateway em FastAPI com WebSocket</li><li>Comunicação assíncrona entre serviços com RabbitMQ</li><li>Persistência em PostgreSQL e métricas com Prometheus e Grafana</li><li>Frontend em React, ambiente em Docker e testes de carga com K6</li></ul>
+                <div class="tags mono"><span>$ FastAPI</span><span>$ RabbitMQ</span><span>$ React</span><span>$ Docker</span></div>
+              </div>
+            </article>
+          </div>
+        </li>
+
+        <li class="proj-item reveal" id="projeto-finance">
+          <span class="proj-dot" aria-hidden="true"></span>
+          <p class="proj-date mono">&gt; Mai 2025 <span>Projeto pessoal</span></p>
+          <div class="proj-row">
+            <article class="project-card tilt">
+              <div class="thumb thumb-code mono">
+                <pre aria-hidden="true"><span class="c"># resumo mensal de gastos</span>
+<span class="k">@app</span>.<span class="f">route</span>(<span class="s">"/resumo"</span>)
+<span class="k">@login_required</span>
+<span class="k">def</span> <span class="f">resumo</span>():
+    gastos = Despesa.query.all()
+    total = <span class="f">sum</span>(g.valor <span class="k">for</span> g <span class="k">in</span> gastos)
+    <span class="k">return</span> <span class="f">render_template</span>(
+        <span class="s">"resumo.html"</span>, total=total)</pre><span class="code-note">exemplo ilustrativo</span><div class="thumb-links"><a href="https://github.com/andreluisaguiar/finance-tracker" target="_blank" rel="noopener noreferrer" aria-label="Código de Finance Tracker no GitHub"><svg viewBox="0 0 24 24"><use href="#i-github"/></svg></a></div>
+              </div>
+              <div class="card-body">
+                <span class="badge mono">Pessoal</span>
+                <h3 class="mono">&gt; Finance Tracker</h3>
+                <p>Sistema web para controle de despesas pessoais, com organização por categoria e resumos automáticos.</p>
+                <ul class="bullets"><li>Cadastro de despesas com categoria, valor, descrição e data</li><li>Resumo mensal de gastos e despesas recentes</li><li>Login, cadastro e edição de perfil com senha criptografada</li><li>Interface responsiva com Bootstrap 5</li></ul>
+                <div class="tags mono"><span>$ Python</span><span>$ Flask</span><span>$ SQLAlchemy</span><span>$ Bootstrap</span></div>
+              </div>
+            </article>
+          </div>
+        </li>
+
+        <li class="proj-item reveal" id="projeto-todo">
+          <span class="proj-dot" aria-hidden="true"></span>
+          <p class="proj-date mono">&gt; Mai 2025 <span>Projeto pessoal</span></p>
+          <div class="proj-row">
+            <article class="project-card tilt">
+              <div class="thumb">
+                <img src="images/to-do-app/1.png" alt="Tela inicial do To-Do App" loading="lazy" /><div class="thumb-links"><a href="https://github.com/andreluisaguiar/to-do-app" target="_blank" rel="noopener noreferrer" aria-label="Código de To-Do App no GitHub"><svg viewBox="0 0 24 24"><use href="#i-github"/></svg></a></div>
+              </div>
+              <div class="card-body">
+                <span class="badge mono">Pessoal</span>
+                <h3 class="mono">&gt; To-Do App</h3>
+                <p>Gerenciador de tarefas para criar, visualizar, concluir e excluir tarefas de forma simples.</p>
+                <ul class="bullets"><li>Cadastro, login e logout de usuários</li><li>Tarefas marcadas como concluídas ou pendentes</li><li>Perfil de administrador para gerenciar tarefas e usuários</li><li>Banco PostgreSQL em produção</li></ul>
+                <div class="tags mono"><span>$ Python</span><span>$ Flask</span><span>$ PostgreSQL</span><span>$ Bootstrap</span></div>
+              </div>
+            </article>
+          </div>
+        </li>
+
+        <li class="proj-item reveal" id="projeto-biblion">
+          <span class="proj-dot" aria-hidden="true"></span>
+          <p class="proj-date mono">&gt; Fev - Mar 2025 <span>Projeto em dupla</span></p>
+          <div class="proj-row">
+            <article class="project-card tilt">
+              <div class="thumb thumb-swap">
+                <img src="images/biblion/1.png" alt="Tela de boas-vindas do Biblion" loading="lazy" /><img src="images/biblion/2.png" alt="Tela de livros favoritos do Biblion" loading="lazy" /><span class="thumb-hint mono">passe o mouse: favoritos</span><div class="thumb-links"><a href="https://github.com/luc4svale/biblion" target="_blank" rel="noopener noreferrer" aria-label="Código de Biblion no GitHub"><svg viewBox="0 0 24 24"><use href="#i-github"/></svg></a></div>
+              </div>
+              <div class="card-body">
+                <span class="badge mono">Colaboração</span>
+                <h3 class="mono">&gt; Biblion</h3>
+                <p>Biblioteca digital onde os usuários exploram livros por categoria, favoritam obras e leem direto na plataforma.</p>
+                <ul class="bullets"><li>Leitura de livros e lista de favoritos</li><li>Painel de administrador para livros, autores, editoras e categorias</li><li>Autenticação com Flask-Login e senhas com Bcrypt</li><li>Desenvolvido em colaboração com outro desenvolvedor</li></ul>
+                <div class="tags mono"><span>$ Python</span><span>$ Flask</span><span>$ Jinja</span><span>$ SQLite</span></div>
+              </div>
+            </article>
+          </div>
+        </li>
+
+        <li class="proj-item reveal" id="projeto-desafio1">
+          <span class="proj-dot" aria-hidden="true"></span>
+          <p class="proj-date mono">&gt; Jan 2025 <span>Desafio 1 · Programa Trilhas</span></p>
+          <div class="proj-row">
+            <article class="project-card tilt">
+              <div class="thumb thumb-code mono">
+                <pre aria-hidden="true"><span class="c">// ex05.js · maioridade</span>
+<span class="k">let</span> idade = <span class="n">27</span>;
+
+<span class="k">if</span> (idade &gt;= <span class="n">18</span>) {
+  console.<span class="f">log</span>(<span class="s">'Você é maior de idade.'</span>);
+} <span class="k">else</span> {
+  console.<span class="f">log</span>(<span class="s">'Você é menor de idade.'</span>);
+}</pre><div class="thumb-links"><a href="https://github.com/andreluisaguiar/Desafio-01-Trilhas" target="_blank" rel="noopener noreferrer" aria-label="Código de Exercícios de Lógica em JS no GitHub"><svg viewBox="0 0 24 24"><use href="#i-github"/></svg></a></div>
+              </div>
+              <div class="card-body">
+                <span class="badge mono">Desafio 1 · Programa Trilhas</span>
+                <h3 class="mono">&gt; Exercícios de Lógica em JS</h3>
+                <p>Quinze exercícios de lógica de programação resolvidos em JavaScript, o primeiro passo no Programa Trilhas.</p>
+                <ul class="bullets"><li>Variáveis, tipos e operadores</li><li>Condicionais e laços (for e while)</li><li>Entrada e saída com prompt, alert e console</li><li>Código comentado explicando cada etapa</li></ul>
+                <div class="tags mono"><span>$ JavaScript</span><span>$ Lógica</span></div>
+              </div>
+            </article>
+          </div>
+        </li>
+      </ol>
+
+      <p class="more mono reveal">
+        Quer ver mais? <a href="https://github.com/andreluisaguiar?tab=repositories" target="_blank" rel="noopener noreferrer">Todos os repositórios no GitHub →</a>
+      </p>
+    </section>
+
+    <!-- ============ CONTATO ============ -->
+    <section class="section" id="contato">
+      <div class="contact-grid">
+        <form class="contact-form reveal" id="contact-form" novalidate>
+          <p class="kicker">ENTRE EM CONTATO</p>
+          <h2 class="contact-title">Contato.</h2>
+
+          <div class="field">
+            <label for="nome" class="mono">Seu nome <em>*</em></label>
+            <input id="nome" name="nome" type="text" placeholder="Qual é o seu nome?" required autocomplete="name" />
+            <small class="error" aria-live="polite"></small>
+          </div>
+          <div class="field">
+            <label for="email" class="mono">Seu e-mail <em>*</em></label>
+            <input id="email" name="email" type="email" placeholder="Qual é o seu e-mail?" required autocomplete="email" />
+            <small class="error" aria-live="polite"></small>
+          </div>
+          <div class="field">
+            <label for="mensagem" class="mono">Sua mensagem <em>*</em></label>
+            <textarea id="mensagem" name="mensagem" rows="6" placeholder="O que você quer dizer?" required></textarea>
+            <small class="error" aria-live="polite"></small>
+          </div>
+          <button type="submit" class="btn btn-light btn-block">Enviar</button>
+          <p class="form-status mono" aria-live="polite"></p>
+        </form>
+
+        <div class="terminal contact-terminal reveal" data-terminal="contact">
+          <div class="terminal-bar"><i></i><i></i><i></i><span>contato@andre:~/portfolio</span></div>
+          <div class="terminal-body" role="log" aria-live="polite"></div>
+          <label class="terminal-input mono">
+            <span>$</span>
+            <input type="text" placeholder="Digite um comando ou 'ajuda'..." autocomplete="off" spellcheck="false" aria-label="Comando do terminal de contato" />
+          </label>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer mono">
+    <p>&lt;/&gt; feito com HTML, CSS e JavaScript por André Luis Aguiar · Programa Trilhas · <span id="ano">2026</span></p>
+    <div class="footer-links">
+      <a href="https://github.com/andreluisaguiar" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><svg viewBox="0 0 24 24"><use href="#i-github"/></svg></a>
+      <a href="https://linkedin.com/in/andre-luis-aguiar" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><svg viewBox="0 0 24 24"><use href="#i-linkedin"/></svg></a>
+    </div>
+  </footer>
+
+  <a href="#inicio" class="to-top" aria-label="Voltar ao topo">
+    <svg viewBox="0 0 24 24"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+  </a>
+
+  <!-- Ícones reutilizáveis -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-github" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 .5C5.73.5.5 5.73.5 12c0 5.08 3.29 9.39 7.86 10.91.58.1.79-.25.79-.56 0-.27-.01-1.17-.02-2.12-3.2.7-3.88-1.36-3.88-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.71.08-.71 1.16.08 1.78 1.2 1.78 1.2 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.09-.12-.29-.52-1.47.11-3.06 0 0 .97-.31 3.18 1.18a11 11 0 0 1 5.8 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.77.12 3.06.74.8 1.19 1.83 1.19 3.09 0 4.42-2.7 5.4-5.26 5.68.41.36.78 1.07.78 2.16 0 1.56-.01 2.82-.01 3.2 0 .31.21.67.8.56A10.52 10.52 0 0 0 23.5 12C23.5 5.73 18.27.5 12 .5Z"/></symbol>
+    <symbol id="i-linkedin" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.07 2.07 0 1 1 0-4.13 2.07 2.07 0 0 1 0 4.13ZM7.12 20.45H3.56V9h3.56v11.45Z"/></symbol>
+  </svg>
 
   <script src="js/script.js"></script>
 </body>
